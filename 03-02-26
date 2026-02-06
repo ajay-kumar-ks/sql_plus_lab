@@ -1,0 +1,100 @@
+PROG 9:  Execution of Transaction Control Languages (Commit, Rollback, Savepoint)
+    a) Insert three values and apply commit command. (Retrieve data) 
+    b) Give savepoint 1 and insert two values. (Retrieve data)
+    c) Apply rollback. (Retrieve data)
+    d) Insert three values followed by commit command. (Retrieve data)
+    e) Give savepoint 2 then insert four values and rollback to savepoint 2.
+(Retrieve data)
+PROG 10:   Execution of Data Control Languages (grant, revoke)
+    a) Create a new user(student_name) and list all users.
+    b) Grant Object Privileges to user.
+    c) Perform operations based on the assigned privileges to the user.
+    d) Grant DBA Privileges to the user.
+    e) Create user2 from user1.
+    f) Grant Object Privileges to user2.
+    g) Perform operations based on the assigned privileges to the user.
+    h) Revoke Object Privileges from the user and verify.
+    i) Revoke DBA Privileges from the user and verify.
+    j) Delete user2.
+    
+    
+PROG 9
+
+CREATE TABLE emp_test (
+    emp_id   NUMBER PRIMARY KEY,
+    emp_name VARCHAR2(20)
+);
+
+INSERT INTO emp_test VALUES (1, 'ajay');
+INSERT INTO emp_test VALUES (2, 'vijay');
+INSERT INTO emp_test VALUES (3, 'alee');
+
+COMMIT;
+
+
+SELECT * FROM emp_test;
+
+
+SAVEPOINT sp1;
+
+INSERT INTO emp_test VALUES (4, 'adon');
+INSERT INTO emp_test VALUES (5, 'alen');
+
+
+SELECT * FROM emp_test;
+
+
+ROLLBACK;
+
+
+SELECT * FROM emp_test;
+
+
+INSERT INTO emp_test VALUES (6, 'adish');
+INSERT INTO emp_test VALUES (7, 'pokkada');
+INSERT INTO emp_test VALUES (8, 'meme');
+
+COMMIT;
+
+
+SELECT * FROM emp_test;
+
+
+SAVEPOINT sp2;
+
+INSERT INTO emp_test VALUES (9, 'sam');
+INSERT INTO emp_test VALUES (10, 'Jane');
+INSERT INTO emp_test VALUES (11, 'Kevin');
+INSERT INTO emp_test VALUES (12, 'Laura');
+
+ROLLBACK TO sp2;
+
+
+SELECT * FROM emp_test;
+
+
+PROG 10:
+
+
+CREATE USER student1 IDENTIFIED BY student1;
+
+GRANT CONNECT, RESOURCE TO student1;
+
+SELECT username FROM dba_users;
+
+
+CREATE TABLE emp_test1 (
+    emp_id NUMBER PRIMARY KEY,
+    emp_name VARCHAR2(20)
+);
+
+GRANT SELECT, INSERT, UPDATE ON emp_test1 TO student1;
+
+
+CONNECT student1/student1
+
+INSERT INTO sys.emp_test1 VALUES (1, 'Alice');
+SELECT * FROM sys.emp_test1;
+
+DELETE FROM sys.emp_test1 WHERE emp_id = 1;
+

@@ -1,0 +1,101 @@
+PROG 7:   Aggregation Operators and Pattern Matching
+    a) Find the name and the age of the youngest sailor.
+    b) Find the average age of sailors for each rating level.
+    c) Count the number of different sailor names.
+    d) Find the average, minimum and maximum rating.
+    e) Find name starts with 'P’ and ends with 'i’.
+    f) Find substring 'ya' in name.
+    g) Find Age contains 2.
+    h) Find names that start with "Na", end with "na", and have exactly two characters in between.
+    i) Find name where name is not like 'Priya'.
+    
+CREATE TABLE Sailors1 (
+    sid    NUMBER(3),
+    sname  VARCHAR2(20),
+    rating NUMBER(2),
+    age    NUMBER(4,1)
+);
+
+
+CREATE TABLE Boats1 (
+    bid    NUMBER(3),
+    bname  VARCHAR2(20),
+    color  VARCHAR2(10)
+);
+
+CREATE TABLE Reserved (
+    sid NUMBER(3),
+    bid NUMBER(3),
+    day DATE
+);
+
+INSERT INTO Sailors1 VALUES (22, 'Dustin', 7, 45.0);
+INSERT INTO Sailors1 VALUES (29, 'Brutus', 1, 33.0);
+INSERT INTO Sailors1 VALUES (31, 'Lubber', 8, 55.5);
+INSERT INTO Sailors1 VALUES (32, 'Andy', 8, 25.5);
+INSERT INTO Sailors1 VALUES (58, 'Rusty', 10, 35.0);
+INSERT INTO Sailors1 VALUES (64, 'Horatio', 7, 35.0);
+INSERT INTO Sailors1 VALUES (71, 'Zorba', 10, 16.0);
+INSERT INTO Sailors1 VALUES (74, 'Horatio', 9, 35.0);
+INSERT INTO Sailors1 VALUES (85, 'Art', 3, 25.5);
+INSERT INTO Sailors1 VALUES (95, 'Bob', 3, 63.5);
+
+INSERT INTO Sailors1 VALUES (96, 'moniya', 5, 20.5);
+INSERT INTO Sailors1 VALUES (97, 'sanyakp', 4, 29.5);
+INSERT INTO Sailors1 VALUES (98, 'kumaraka', 4, 52.5);
+INSERT INTO Sailors1 VALUES (99, 'nirmala', 4, 54.2);
+INSERT INTO Sailors1 VALUES (44, 'Namina', 4, 58.2);
+
+
+INSERT INTO Boats1 VALUES (101, 'Interlake', 'blue');
+INSERT INTO Boats1 VALUES (102, 'Interlake', 'red');
+INSERT INTO Boats1 VALUES (103, 'Clipper', 'green');
+INSERT INTO Boats1 VALUES (104, 'Marine', 'red');
+
+
+INSERT INTO Reserved VALUES (22, 101, TO_DATE('10/10/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (22, 102, TO_DATE('10/10/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (22, 103, TO_DATE('10/08/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (22, 104, TO_DATE('10/07/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (31, 102, TO_DATE('11/10/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (31, 103, TO_DATE('11/06/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (31, 104, TO_DATE('11/12/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (64, 101, TO_DATE('09/05/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (64, 102, TO_DATE('09/08/98','MM/DD/YY'));
+INSERT INTO Reserved VALUES (74, 103, TO_DATE('09/08/98','MM/DD/YY'));
+
+SELECT * FROM Sailors1;
+
+SELECT * FROM Boats1;
+
+SELECT * FROM Reserved;
+
+a)
+SELECT sname,age FROM Sailors1 WHERE age = (SELECT MIN(age) FROM Sailors1);
+b)
+SELECT rating, AVG(age) AS avg_age FROM Sailors1 GROUP BY rating;
+c)
+SELECT COUNT(DISTINCT(sname)) FROM Sailors1;
+d)
+SELECT AVG(rating),MAX(rating),MIN(rating) FROM Sailors1;
+e)
+SELECT sname FROM Sailors1 WHERE sname LIKE 'P%i';
+f)
+SELECT sname FROM Sailors1 WHERE sname LIKE '%ya%';
+
+
+PROG:8
+Execution of Set Operations (Union, Intersect and Except)
+		Savings_Transactions (Customer_ID, Name, TransactionAmount)
+		CreditCard_Transactions (Customer_ID, Name, TransactionAmount)
+    a) Find all unique customers who have made either a savings or credit card transaction.
+    b) Find customers who have made both savings and credit card transactions.
+    c) Find customers who have made a savings transaction but NOT a credit card transaction.
+
+g)
+SELECT sname,age FROM Sailors1 WHERE age LIKE '%2%';
+h)
+SELECT sname FROM Sailors1 WHERE sname LIKE 'Na__na';
+i)
+SELECT sname FROM Sailors1 WHERE sname NOT LIKE 'Priya';
+

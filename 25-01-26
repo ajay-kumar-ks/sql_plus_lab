@@ -1,0 +1,51 @@
+
+PROG 3: Execute DML statements 
+			Create table Product with fields 
+			( ProductID, Name, Category, Manufacturing date,Quantity, Price)
+    a) Select specific columns from a table.
+    b) Rename a column in the result set.
+    c) Delete a record
+    d) Perform Order by
+    e) Perform Group by
+
+PROG 4 :Execute DDL statements with Key constraints.
+Create table Department (Department Id, Dept Name, Head of Department)
+Create table Employee (Employee Id, Name, Department Id, salary) 
+
+    a)  Domain Constraints
+    b)  Entity Integrity Constraint 
+    c)  Unique Key Constraints
+    d) Referential Integrity Constraint
+    
+    
+CREATE TABLE product (
+     productId INT PRIMARY KEY,
+     name VARCHAR(50),
+     Category VARCHAR(50),
+     manfact_date DATE,
+     quantity INT,
+     price INT
+);
+
+INSERT INTO product (productId,name,Category,manfact_date,quantity,price)
+            VALUES (3,'book','study','10-03-2024',100,50);
+ 
+DELETE FROM product WHERE productId = 2;
+
+2.........
+
+CREATE TABLE department1 (
+    depId NUMBER PRIMARY KEY,
+    dept_name VARCHAR(50) UNIQUE NOT NULL,
+    hod VARCHAR(50)
+);
+
+
+CREATE TABLE employee (
+    empId NUMBER PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    depId NUMBER,
+    salary NUMBER CHECK (salary > 0),
+    FOREIGN KEY (depId) REFERENCES department1(depId)
+);
+

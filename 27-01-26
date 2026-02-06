@@ -1,0 +1,86 @@
+PROG 5: Execute DML statements using SQL Join operations.
+
+Table categories (CategoryID, CategoryName, Description)
+Table Products (ProductID, ProductName, CategoryID, Price)
+
+        a) Inner Join (Sort based on price)
+        b) Left Join (Product Name=Laptop)
+        c) Right Join (Category Name=Clothing)
+        d) Full Join (Min Price)
+        e) Natural Join (Max Price)
+
+PROG 6: Perform   Nested Query operations
+                        Sailors (Sid, Sname, Rating, Age)
+                        Boats (Bid, Bname, Color)
+                        Reserves (Sid, Bid, Day)
+    a) Find all information of sailors who have reserved boat number 101 or 103
+    b) Find names of sailors who have reserved at least one boat
+    c) Find names of sailors who have reserved a red boat and list in the order of their age
+    d) Find the ids and names of sailors who have reserved two different boats on the same day
+    e)   Find the name and the age of the youngest sailor.
+    f) Find the names of sailors who have reserved all boats.
+    
+    
+CREATE TABLE categorys (
+     CategoryID INT PRIMARY KEY,
+     CategoryName VARCHAR(50),
+     Description VARCHAR(50)
+);
+CREATE TABLE products (
+     ProductID INT PRIMARY KEY,
+     ProductName VARCHAR(50),
+     CategoryID INT,
+     Price INT
+);
+
+INSERT INTO categorys VALUES (1, 'Electronics', 'Electronic items');
+INSERT INTO categorys VALUES (2, 'Clothing', 'Wearable items');
+INSERT INTO categorys VALUES (3, 'Furniture', 'Home furniture');
+INSERT INTO categorys VALUES (4, 'Books', 'Reading materials');
+
+
+INSERT INTO products VALUES (101, 'Laptop', 1, 800);
+INSERT INTO products VALUES (102, 'Smartphone', 1, 600);
+INSERT INTO products VALUES (103, 'T-Shirt', 2, 20);
+INSERT INTO products VALUES (104, 'Jeans', 2, 40);
+INSERT INTO products VALUES (105, 'Sofa', 3, 500);
+INSERT INTO products VALUES (106, 'Table', 3, 150);
+INSERT INTO products VALUES (107, 'Notebook', 4, 10);
+INSERT INTO products VALUES (108, 'Laptop Bag', 1, 50);
+
+
+SELECT p.ProductName, c.CategoryName, p.Price,c.Description as cateDec
+FROM products p
+INNER JOIN categorys c
+ON p.CategoryID = c.CategoryID
+ORDER BY p.Price;
+
+SELECT p.ProductName, c.CategoryName, p.PricecateDec
+FROM products p
+LEFT JOIN categorys c
+ON p.CategoryID = c.CategoryID
+WHERE p.ProductName = 'Laptop';
+
+SELECT p.ProductName, c.CategoryName, p.Price
+FROM products p
+RIGHT JOIN categorys c
+ON p.CategoryID = c.CategoryID
+WHERE c.CategoryName = 'Clothing';
+
+
+SELECT p.ProductName, c.CategoryName, p.Price
+FROM products p
+FULL JOIN categorys c
+ON p.CategoryID = c.CategoryID
+WHERE p.Price = (
+    SELECT MIN(Price) FROM products
+);
+
+SELECT ProductName, CategoryName, Price
+FROM products
+NATURAL JOIN categorys
+WHERE Price = (
+    SELECT MAX(Price) FROM products
+);
+
+
